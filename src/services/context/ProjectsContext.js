@@ -82,17 +82,30 @@ export function ProjectsProvider({ children }) {
     });
   }, [projects, filters]);
 
+  // פירוט פר-פרויקט — שימוש ישיר בערכים שכבר חושבו ב-calculateProjectFinance
+  // (pearim/achuzPearim/statusPearim), בלי לחשב את הפער מחדש.
+  const gapDetails = useMemo(() => {
+    return filteredProjects.map((p) => {
+      const financeData = projectFinanceMap[p.id] || {};
+      return {
+        id: p.id,
+        name: p.projectName || p.teur || "—",
+        financeData,
+      };
+    });
+  }, [filteredProjects, projectFinanceMap]);
+
   const summaryData = useMemo(() => {
     let totalHR = 0;
     let totalProc = 0;
-    let totalPlannedHR = 0;
+    let totalGap = 0;
     let totalActive = 0;
 
     filteredProjects.forEach((p) => {
       const financeData = projectFinanceMap[p.id];
       totalHR += financeData?.totalTakzivCoachAdam || 0;
       totalProc += financeData?.totalTakzivRechesh || 0;
-      totalPlannedHR += financeData?.coachAdam || 0;
+      totalGap += financeData?.pearim || 0;
       if (p.active) totalActive += 1;
     });
 
@@ -102,7 +115,7 @@ export function ProjectsProvider({ children }) {
       totalHR,
       totalProc,
       totalBudget: totalHR + totalProc,
-      totalGap: totalHR - totalPlannedHR,
+      totalGap,
     };
   }, [filteredProjects, projectFinanceMap]);
 
@@ -128,6 +141,7 @@ export function ProjectsProvider({ children }) {
     filteredProjects,
     projectFinanceMap,
     summaryData,
+    gapDetails,
     isLoading,
     selectedYear,
     setSelectedYear,

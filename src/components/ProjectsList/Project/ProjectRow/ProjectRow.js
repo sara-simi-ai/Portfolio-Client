@@ -1,7 +1,7 @@
 // src/components/ProjectsList/Project/ProjectRow.js
 import React from "react";
 import { useProjects } from "../../../../services/context/ProjectsContext";
-import { StatusPill, BudgetGap } from "../ProjectElements/ProjectElements";
+import { StatusPill, BudgetGap } from "../../../ProjectElements/ProjectElements";
 import { formatMoney } from "../../../../utils/formatMoney";
 import "../Project.css";
 import "./ProjectRow.css";

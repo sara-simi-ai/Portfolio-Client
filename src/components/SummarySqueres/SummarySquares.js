@@ -1,19 +1,20 @@
-import React from "react";
+import React, { useState } from "react";
 import { useProjects } from "../../services/context/ProjectsContext";
-import { GapIndicator } from "../ProjectsList/Project/ProjectElements/ProjectElements";
+import { GapIndicator } from "../ProjectElements/ProjectElements";
 import { formatMoney } from "../../utils/formatMoney";
+import GapDetailsModal from "../GapDetailsModal/GapDetailsModal";
 import "./SummarySquares.css";
 
 export default function SummarySquares() {
-  const { summaryData, isLoading } = useProjects();
+  const { summaryData, isLoading, gapDetails } = useProjects();
   const { totalCount, totalActive, totalHR, totalProc, totalBudget, totalGap } = summaryData;
+  const [isGapOpen, setIsGapOpen] = useState(false);
 
   const summaryCards = [
     { label: "פרויקטים", value: totalCount, subText: `פעילים: ${totalActive}` },
     { label: `תקציב כ"א`, value: formatMoney(totalHR) },
     { label: "תקציב רכש", value: formatMoney(totalProc) },
     { label: "סה''כ תקציב", value: formatMoney(totalBudget) },
-    { label: "פערים", value: <GapIndicator value={totalGap} /> },
   ];
 
   if (isLoading) return <div className="ss-wrapper">טוען סיכומים...</div>;
@@ -28,7 +29,31 @@ export default function SummarySquares() {
             {subText && <div className="ss-sub">{subText}</div>}
           </div>
         ))}
+
+        <div
+          className={`ss-card ss-card--clickable${isGapOpen ? " ss-card--active" : ""}`}
+          onClick={() => setIsGapOpen(true)}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") setIsGapOpen(true);
+          }}
+        >
+          <div className="ss-title">פערים</div>
+          <div className="ss-value">
+            <GapIndicator value={totalGap} />
+          </div>
+        </div>
       </div>
+
+      {isGapOpen && (
+        <GapDetailsModal
+          rows={gapDetails}
+          totalGap={totalGap}
+          totalActual={totalHR}
+          onClose={() => setIsGapOpen(false)}
+        />
+      )}
     </div>
   );
 }

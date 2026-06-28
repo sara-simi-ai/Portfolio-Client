@@ -1,7 +1,7 @@
 // src/components/ProjectsList/Project/ProjectCard.js
 import React from "react";
 import { useProjects } from "../../../../services/context/ProjectsContext";
-import { StatusPill } from "../ProjectElements/ProjectElements";
+import { StatusPill } from "../../../ProjectElements/ProjectElements";
 import ProjectFinanceLayout from "../ProjectFinanceLayout/ProjectFinanceLayout";
 import "../Project.css";
 import "./ProjectCard.css";

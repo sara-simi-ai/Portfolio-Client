@@ -1,7 +1,7 @@
 // src/components/ProjectsList/Project/ProjectFinanceLayout.js
 import React from "react";
 import { formatMoney } from "../../../../utils/formatMoney";
-import { BudgetGap } from "../ProjectElements/ProjectElements";
+import { BudgetGap } from "../../../ProjectElements/ProjectElements";
 import "./ProjectFinanceLayout.css";
 
 export default function ProjectFinanceLayout({ financeData, mode = "card", onEdit }) {
