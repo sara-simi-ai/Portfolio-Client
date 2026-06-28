@@ -1,0 +1,39 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: var(--bg3);
+  color: var(--text);
+  font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+  font-size: 14px;
+  min-height: 100vh;
+}
+
+body {
+  background: linear-gradient(180deg, #f2f2ee 0%, #ecebe6 100%);
+}
+
+.App {
+  width: 100%;
+  max-width: 1475px;
+  margin: 0 auto;
+  padding: 1.5rem clamp(0.75rem, 3vw, 2.5rem) 3rem;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+main {
+  display: block;
+}
+
+select,
+input,
+textarea {
+  font: inherit;
+}
