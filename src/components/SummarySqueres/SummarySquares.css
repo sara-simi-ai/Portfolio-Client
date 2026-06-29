@@ -1,6 +1,7 @@
 .ss-wrapper {
   padding: 10px 0 12px;
   direction: rtl;
+  font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
 }
 
 .ss-grid {

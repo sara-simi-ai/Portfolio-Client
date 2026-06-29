@@ -51,7 +51,7 @@
 }
 
 .cf-edit-btn {
-  background: none;
+  background: rgb(219, 240, 188);
   border: 1px solid var(--border);
   border-radius: 6px;
   cursor: pointer;

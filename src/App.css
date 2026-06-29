@@ -7,7 +7,7 @@
 html, body {
   background: var(--bg3);
   color: var(--text);
-  font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+  font-family: var(--app-font-family);
   font-size: 14px;
   min-height: 100vh;
 }
@@ -21,7 +21,7 @@ body {
   max-width: 1475px;
   margin: 0 auto;
   padding: 1.5rem clamp(0.75rem, 3vw, 2.5rem) 3rem;
-  font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
+  font-family: inherit;
 }
 
 button {
