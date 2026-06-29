@@ -3,6 +3,8 @@ import './MainTabs.css';
 import { useProjects } from '../../services/context/ProjectsContext';
 import ProjectsTab from './ProjectsTab/ProjectsTab';
 import DashboardTab from './DashboardTab/DashboardTab';
+import DashboardModule from '../Dashboard/DashboardModule/DashboardModule';
+import ProjectsPage from '../ProjectsPage/ProjectsPage';
 
 const TABS = [
   { id: 'projects',  label: 'פרויקטים' },
@@ -27,8 +29,8 @@ export default function MainTabs() {
       </div>
 
       <div className="main-tabs-content">
-        {activeTab === 'projects'  && <ProjectsTab />}
-        {activeTab === 'dashboard' && <DashboardTab />}
+        {activeTab === 'projects'  &&  <ProjectsPage />}
+        {activeTab === 'dashboard' && <DashboardModule />}
       </div>
     </div>
   );

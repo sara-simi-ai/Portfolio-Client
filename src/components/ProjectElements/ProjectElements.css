@@ -4,14 +4,14 @@
 
 .pc-gap-alert {
   position: absolute;
-  top: 12px;   
-  left: 12px;  
+  top: 8%;   
+  left: 3%;  
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
-  min-width: 18px;
+  width: 2.5cqmin;
+  height: 2.5cqmin;
+  min-width: 2.5cqmin;
   border-radius: 50%;
   background: #fff;
   font-size: 11px;

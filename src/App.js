@@ -10,10 +10,8 @@ function App() {
   return (
     <div className="App" dir="rtl">
       <PageTitle />
-      <MainTabs />
       <SummarySquares/>
-      
-      <ProjectsPage />
+      <MainTabs />
     </div>
   );
 }

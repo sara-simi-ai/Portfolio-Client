@@ -16,16 +16,16 @@ const columns = [
     renderTotal: () => 'סה"כ',
   },
   {
-    key: "planned",
-    header: "תקציב מתוכנן",
-    renderCell: (row) => formatMoney(row.financeData.coachAdam),
-    renderTotal: (totals) => formatMoney(totals.totalPlanned),
-  },
-  {
     key: "actual",
     header: "תקציב בפועל",
     renderCell: (row) => formatMoney(row.financeData.totalTakzivCoachAdam),
     renderTotal: (totals) => formatMoney(totals.totalActual),
+  },
+  {
+    key: "planned",
+    header: "תקציב מתוכנן",
+    renderCell: (row) => formatMoney(row.financeData.coachAdam),
+    renderTotal: (totals) => formatMoney(totals.totalPlanned),
   },
   {
     key: "gap",

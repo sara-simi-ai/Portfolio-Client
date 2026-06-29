@@ -7,7 +7,7 @@ export default function FilterBar() {
   const { filters, filterOptions, updateFilter, clearFilters } = useProjects();
 
   return (
-    <div className="toolbar" dir="rtl">
+    <div className="toolbar">
       <input
         type="text"
         placeholder="🔍  חיפוש שם, תיאור, אגף..."

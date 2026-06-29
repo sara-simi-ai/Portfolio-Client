@@ -21,6 +21,7 @@ body {
   max-width: 1475px;
   margin: 0 auto;
   padding: 1.5rem clamp(0.75rem, 3vw, 2.5rem) 3rem;
+  font-family: -apple-system, 'Segoe UI', Arial, sans-serif;
 }
 
 button {
